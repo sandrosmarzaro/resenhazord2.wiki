@@ -29,7 +29,7 @@ Verifing the installation:
 yarn -v
 ```
 
-#### 3º Installing Git, Clone App, Install and Run
+#### 3º Installing Git, Clone App and Install Dependencies
 
 Now you can clone the repository using [Git](https://git-scm.com/):
 ```bash
