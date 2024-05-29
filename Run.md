@@ -8,6 +8,7 @@ First you need to create a .env file in the root of the project, duplicate the .
 RESENHA_ID=0000000000000-0000000000@g.us
 RESENHA_TEST_ID=0000000000000@g.us
 RESENHAZORD2_ID=0000000000000@c.us
+GEMINI_API_KEY=Abcderfgijklmnopqrstuvwxyz1234567890
 ```
 
 > **Note:** If you don't have the Resenha ID, RESENHA_TEST_ID and RESENHAZORD2_ID you must use your own WhatsApp number in RESENHAZORD2_ID and of some group in RESENHA_ID or RESENHA_TEST_ID.
