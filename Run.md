@@ -20,4 +20,6 @@ yarn start
 ```
 
 > **Note:** If you have the session of Resenhazord2, you need paste the file in .src/auth/session/
-> if not, you need to scan the QRCode with your WhatsApp.
+> if not, you need to scan the QRCode with your WhatsApp. Like: 
+![image](https://github.com/a-resenha/resenhazord2/assets/62853902/e19e95f3-5278-4158-bf63-23b668f9d3eb)
+
