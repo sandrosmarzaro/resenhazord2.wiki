@@ -1,53 +1,44 @@
-## 💻 How To Run <a id="install"></a>
+## 💻 Install
 
-### 🐧 Ubuntu Requirements
+### Requirements
 
-#### 1º Installing NVM, NodeJS and NPM
-First you need to [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) runtime, in this case, using [NodeJS](https://nodejs.org/en), in terminal run:
+Running the bot only needs [Docker](https://docs.docker.com/engine/install/) with the Compose v2
+plugin, because every service ships as a container.
+
+Developing it also needs the toolchains of both halves of the project.
+
+| Tool | Used for |
+|---|---|
+| [uv](https://docs.astral.sh/uv/getting-started/installation/) | Python 3.14 core, its dependencies and task runner |
+| [Bun](https://bun.sh/docs/installation) | WhatsApp gateway in `gateway/` |
+| [git](https://git-scm.com/downloads) | Source control and the pre-commit hooks |
+
+uv downloads the Python version pinned in `.python-version` by itself, so there is no separate
+Python install.
+
+### Clone the repository
+
 ```bash
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
-```
-To download Node Version Manager (NVM), and to install Node:
-```bash
-nvm install 20
-```
-You can verify if the installation was correct with:
-```bash
-node -v
-```
-To see the NodeJS version installed, and the version of Node Package Manager ([NPM](https://www.npmjs.com/))
-```bash
-npm -v
-```
-#### 2º Insalling Yarn
-But instead of using NPM to conrol the packages, we using [Yarn](https://yarnpkg.com/) globally, running this code:
-```bash
-npm install --global yarn
-```
-Verifing the installation:
-```bash
-yarn -v
+git clone git@github.com:sandrosmarzaro/resenhazord2.git
+cd resenhazord2
 ```
 
-#### 3º Installing Git, Clone App and Install Dependencies
+### Install the dependencies
 
-Now you can clone the repository using [Git](https://git-scm.com/):
+The core and the gateway keep separate lockfiles, so install each one.
+
 ```bash
-sudo add-apt-repository ppa:git-core/ppa
+uv sync
+cd gateway && bun install && cd ..
 ```
-To add the PPA, and to really install Git:
+
+### Install the git hooks
+
+The hooks run ruff, the type checkers, the complexity gate, eslint, prettier, a secret scan and
+the patch coverage check, mirroring what CI runs on a pull request.
+
 ```bash
-sudo apt update; apt install git
+uv run pre-commit install --hook-type pre-commit --hook-type pre-push
 ```
-Finally you can download project with:
-```bash
-git clone git@github.com:a-resenha/resenhazord2.git
-```
-Enter the directory of the bot:
-```bash
-cd resenhazord2/
-```
-Execute this command to install all dependencies of bot:
-```bash
-yarn install
-```
+
+Next, follow [Run](Run) to configure and start the bot.

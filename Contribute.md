@@ -1,54 +1,61 @@
-## 🏗️ How To Contribute <a id="contribute"></a>
-#### 1º Create a Git Branch
-First you need have the resenhazord2 repository downloaded, like was make in third pass of Ubuntu requirements section. With this, you must create a Git branch follows the [conventional commits pattern](https://medium.com/linkapi-solutions/conventional-commits-pattern-3778d1a1e657) in the name of branch.
+## 🏗️ Contribute
+
+The full branching and release flow is in
+[docs/git-flow.md](https://github.com/sandrosmarzaro/resenhazord2/blob/develop/docs/git-flow.md),
+and the coding standards are in
+[CLAUDE.md](https://github.com/sandrosmarzaro/resenhazord2/blob/develop/CLAUDE.md) and
+[.claude/rules/](https://github.com/sandrosmarzaro/resenhazord2/tree/develop/.claude/rules).
+This page summarizes the day-to-day part.
+
+### Create a branch
+
+Branch from `develop`, which is the default branch, using a prefix that matches the type of
+change.
 
 ```bash
-git branch type/name-of-the-branch
+git switch develop && git pull
+git switch -c feat/short-description
 ```
 
-The type are one of the following: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`, `revert`.
-<!-- faça uma tabela centralizada com cabeçalhos de tipo e descrição para cada tipo da convenção-->
+Urgent production fixes are the exception and branch from `main` as `hotfix/short-description`.
 
-| Type | Description |
-|:----:|:-----------:|
+### Commit
+
+Commits follow [Conventional Commits](https://www.conventionalcommits.org/) with a required scope,
+an imperative lowercase subject and no trailing period, for example
+`fix(gateway): drop null send options before calling baileys`. Commitizen reads these subjects to
+pick the next version, so the type matters.
+
+| Type | Use it for |
+|:----:|:-----------|
 | feat | A new feature |
 | fix | A bug fix |
-| docs | Documentation only changes |
-| style | Changes that do not affect the meaning of the code (white-space, formatting, missing semi-colons, etc) |
-| refactor | A code change that neither fixes a bug nor adds a feature |
-| perf | A code change that improves performance |
-| test | Adding missing tests or correcting existing tests |
-| chore | Changes to the build process or auxiliary tools and libraries such as documentation generation |
-| revert | Revert to a commit |
+| docs | Documentation only |
+| style | Formatting with no change in meaning |
+| refactor | A change that neither fixes a bug nor adds a feature |
+| perf | A performance improvement |
+| test | Adding or correcting tests |
+| chore | Build, CI, dependencies and tooling |
+| revert | Reverting an earlier commit |
 
-And enter in this branch created running:
+Keep each commit to one logical change and stage files explicitly with `git add <file>`.
 
-```bash
-git checkout type/name-of-the-branch
-```
+### Test
 
-#### 2º Commit Changes
-After you made your changes to the created branch, you must add to the commit and then again following the naming pattern mentioned:
-
-```bash
-git add path/to/file.extention
-```
-Is import that you make [atomic commits](https://community.revelo.com.br/commits-atomicos-o-que-sao/), that is, a commit for each modification made, using the command:
+New behavior comes with tests written before or alongside the code. The core uses pytest with
+anyio and the factories in `tests/factories/`, and the gateway uses Vitest with the fixtures in
+`gateway/tests/fixtures/`. Every changed line needs a test, because CI requires 100% patch coverage
+including both sides of each branch. The pre-push hook checks the same thing locally.
 
 ```bash
-git commit -m "type: describe your modifications"
+uv run pre-commit run --hook-stage pre-push --from-ref origin/develop --to-ref HEAD
 ```
 
-#### 3º Push Branch
-After you have made your commits, you must push the branch to the repository:
+### Open a pull request
 
-```bash
-git push origin type/name-of-the-branch
-```
+Push the branch and open the pull request against `develop`. CI runs the Python and gateway jobs
+only for the side your change touches. When a change depends on another open pull request, branch
+from that branch and open yours with it as the base. GitHub moves it to `develop` once the parent
+merges, as described under Stacked PRs in the git flow document.
 
-#### 4º Create Pull Request
-After you have pushed the branch to the repository, you must create a pull request to the main branch, explaining what you did in your modifications.
-Follow the link created in the terminal or go to the repository on GitHub and click on the "Pull Request" button.
-
-#### 5º Wait for Review
-After creating the pull request, wait for the review of the project maintainers, who will analyze your modifications and approve or request changes.
+A maintainer reviews the pull request and merges it once CI is green.
